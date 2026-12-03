@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ماسٹر آن لائن ٹیسٹ سسٹم | اردو کا شجرہ</title>
+  <style>
+    :root {
+      --primary: #145a3f;
+      --primary-light: #1b7a56;
+      --bg: #f3f7f5;
+      --card: #ffffff;
+      --text: #1f2924;
+      --muted: #5b6862;
+      --danger: #b91c1c;
+      --success: #15803d;
+      --border: #d7e5de;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 16px;
+      font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif;
+      background: var(--bg); color: var(--text); direction: rtl;
+      text-align: right; line-height: 1.9; user-select: none;
+    }
+    .app-wrap {
+      max-width: 860px; margin: 0 auto; background: var(--card);
+      border: 1px solid var(--border); border-radius: 14px;
+      padding: 22px; box-shadow: 0 8px 24px rgba(20, 90, 63, 0.08);
+    }
+    .top-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 12px; border-bottom: 2px solid var(--border);
+      padding-bottom: 14px; margin-bottom: 20px;
+    }
+    .brand h1 { margin: 0; font-size: 24px; color: var(--primary); }
+    .brand p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+    .hud { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .badge {
+      padding: 6px 14px; border-radius: 999px; font-size: 15px;
+      font-weight: bold; background: #e8f3ee; color: var(--primary);
+      border: 1px solid #b9d8c9;
+    }
+    .badge.warn { background: #fef2f2; color: var(--danger); border-color: #fecaca; }
+    .field-group { margin-bottom: 14px; }
+    label { display: block; font-weight: bold; margin-bottom: 6px; font-size: 16px; }
+    input[type="text"] {
+      width: 100%; padding: 10px 14px; border: 1px solid #bcd0c6;
+      border-radius: 8px; font-size: 16px; font-family: inherit;
+    }
+    .rules-box {
+      background: #fffbeb; border: 1px solid #fde68a;
+      border-right: 4px solid #d97706; padding: 12px 16px;
+      border-radius: 8px; margin-bottom: 18px; font-size: 15px;
+    }
+    .btn {
+      background: var(--primary-light); color: #fff; border: none;
+      padding: 11px 22px; border-radius: 8px; font-size: 16px;
+      font-weight: bold; font-family: inherit; cursor: pointer; transition: 0.2s ease;
+    }
+    .btn:hover { background: var(--primary); }
+    .btn.secondary { background: #334155; }
+    .btn.secondary:hover { background: #1e293b; }
+    .btn.wa { background: #16a34a; }
+    .btn.wa:hover { background: #15803d; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .q-card {
+      background: #fafdfb; border: 1px solid var(--border);
+      border-radius: 10px; padding: 16px; margin-bottom: 14px;
+    }
+    .q-title { font-size: 18px; font-weight: bold; margin: 0 0 12px; color: var(--primary); }
+    .opt {
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+      border: 1px solid var(--border); border-radius: 8px;
+      margin-bottom: 8px; cursor: pointer; background: #fff; font-size: 16px;
+    }
+    .opt:hover { background: #eef7f2; }
+    .score-box {
+      text-align: center; background: #f0f9f4; border: 2px solid var(--primary-light);
+      border-radius: 12px; padding: 20px; margin-top: 10px;
+    }
+    .score-num { font-size: 32px; font-weight: bold; color: var(--primary); }
+    .wa-preview {
+      white-space: pre-line; text-align: right; background: #ffffff;
+      border: 1px dashed #16a34a; border-radius: 8px;
+      padding: 14px; margin: 14px 0; font-size: 15px;
+    }
+    .status-msg { margin-top: 10px; font-size: 14px; color: var(--muted); }
+    .hidden { display: none; }
+    @media (max-width: 600px) {
+      body { padding: 8px; }
+      .app-wrap { padding: 14px; }
+      .brand h1 { font-size: 21px; }
+      .btn { width: 100%; }
+      .btn-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body oncontextmenu="return false;">
+<div class="app-wrap">
+  <div class="top-bar">
+    <div class="brand">
+      <h1>اردو کا شجرہ — آن لائن ٹیسٹ سسٹم</h1>
+      <p>ٹائمر، اینٹی چیٹنگ اور واٹس ایپ اسکور کارڈ سسٹم</p>
+    </div>
+    <div class="hud">
+      <div class="badge" id="timerBadge">وقت: 05:00</div>
+      <div class="badge warn" id="cheatBadge">وارننگ: 0 / 3</div>
+    </div>
+  </div>
+
+  <div id="startScreen">
+    <div class="field-group">
+      <label for="studentName">طالب علم کا نام *</label>
+      <input type="text" id="studentName" placeholder="اپنا مکمل نام لکھیں" required />
+    </div>
+    <div class="field-group">
+      <label for="studentClass">کلاس / رول نمبر / ادارہ</label>
+      <input type="text" id="studentClass" placeholder="مثلاً: ایم اے / نہم / یو کے ایس اکیڈمی" />
+    </div>
+    <div class="rules-box">
+      <strong>امتحانی ضوابط (اینٹی چیٹنگ):</strong>
+      <ul style="margin: 6px 0 0; padding-right: 20px;">
+        <li>ٹیسٹ کے دوران ٹیب یا ونڈو تبدیل کرنے پر وارننگ شمار ہوگی۔ <strong>3 وارننگز</strong> پر ٹیسٹ خودکار سبمٹ ہو جائے گا۔</li>
+        <li>کاپی، پیسٹ اور رائٹ کلک غیر فعال ہیں۔</li>
+        <li>مقررہ وقت ختم ہونے پر ٹیسٹ خودکار جمع ہو جائے گا۔</li>
+      </ul>
+    </div>
+    <button class="btn" id="startBtn">ٹیسٹ شروع کریں ➔</button>
+  </div>
+
+  <div id="quizScreen" class="hidden">
+    <div id="questionsContainer"></div>
+    <div class="btn-row">
+      <button class="btn" id="submitBtn">ٹیسٹ جمع کروائیں (Submit)</button>
+    </div>
+  </div>
+
+  <div id="resultScreen" class="hidden">
+    <div class="score-box">
+      <div style="font-size: 18px;">آپ کا حاصل کردہ اسکور</div>
+      <div class="score-num" id="finalScoreText">0 / 0</div>
+      <div id="percentageText" style="font-size: 16px; margin-top: 4px;"></div>
+      <div id="submitReasonText" style="font-size: 14px; color: var(--muted); margin-top: 6px;"></div>
+      <div class="wa-preview" id="waCardPreview"></div>
+      <div class="btn-row" style="justify-content: center;">
+        <button class="btn wa" id="waShareBtn">واٹس ایپ اسکور کارڈ بھیجیں</button>
+        <button class="btn secondary" id="copyCardBtn">اسکور کارڈ کاپی کریں</button>
+        <button class="btn" id="restartBtn">دوبارہ ٹیسٹ دیں</button>
+      </div>
+      <div class="status-msg" id="cloudStatus"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const TEST_CONFIG = {
+  testTitle: "علمِ عروض، تقطیع اور اردو قواعد ٹیسٹ",
+  durationSeconds: 300,
+  maxWarnings: 3,
+  portalUrl: "https://kazimali020-png.github.io/urdu-ka-shajra-mcqs/"
+};
+
+const QUESTIONS = [
+  { q: "شعر کے وزن، بحور اور ارکان کو پرکھنے کے علم کو کیا کہتے ہیں؟", options: ["علمِ بیان", "علمِ عروض", "علمِ بدیع", "علمِ نحو"], answer: 1 },
+  { q: "تقطیع میں کس چیز کا بنیادی اعتبار ہوتا ہے؟", options: ["صرف املا کا", "تلفظ کا", "صرف قافیے کا", "لمبے الفاظ کا"], answer: 1 },
+  { q: "بحرِ ہزج کا بنیادی رکن کون سا ہے؟", options: ["فاعلاتن", "مستفعلن", "مفاعیلن", "فعولن"], answer: 2 },
+  { q: "جو کسی دوسرے لفظ سے نہ بنے اور نہ اس سے کوئی لفظ بنے، اسے کیا کہتے ہیں؟", options: ["اسمِ مشتق", "اسمِ مصدر", "اسمِ جامد", "اسمِ صفت"], answer: 2 },
+  { q: "جس اسم کی صفت بیان کی جائے، اسے کیا کہتے ہیں؟", options: ["موصوف", "معرفہ", "مشارٌ الیہ", "مضاف"], answer: 0 }
+];
+
+const CLOUD_CONFIG = {
+  supabaseUrl: "",
+  supabaseAnonKey: "",
+  supabaseTable: "test_results",
+  firebaseDbUrl: ""
+};
+
+let state = {
+  name: "", classInfo: "", timeLeft: TEST_CONFIG.durationSeconds,
+  warnings: 0, timerId: null, isActive: false, submitted: false, cardText: ""
+};
+
+const el = {
+  startScreen: document.getElementById("startScreen"),
+  quizScreen: document.getElementById("quizScreen"),
+  resultScreen: document.getElementById("resultScreen"),
+  studentName: document.getElementById("studentName"),
+  studentClass: document.getElementById("studentClass"),
+  startBtn: document.getElementById("startBtn"),
+  questionsContainer: document.getElementById("questionsContainer"),
+  submitBtn: document.getElementById("submitBtn"),
+  timerBadge: document.getElementById("timerBadge"),
+  cheatBadge: document.getElementById("cheatBadge"),
+  finalScoreText: document.getElementById("finalScoreText"),
+  percentageText: document.getElementById("percentageText"),
+  submitReasonText: document.getElementById("submitReasonText"),
+  waCardPreview: document.getElementById("waCardPreview"),
+  waShareBtn: document.getElementById("waShareBtn"),
+  copyCardBtn: document.getElementById("copyCardBtn"),
+  restartBtn: document.getElementById("restartBtn"),
+  cloudStatus: document.getElementById("cloudStatus")
+};
+
+function formatTime(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function updateHud() {
+  el.timerBadge.textContent = `وقت: ${formatTime(state.timeLeft)}`;
+  el.cheatBadge.textContent = `وارننگ: ${state.warnings} / ${TEST_CONFIG.maxWarnings}`;
+  el.timerBadge.classList.toggle("warn", state.timeLeft <= 60);
+}
+
+function renderQuestions() {
+  el.questionsContainer.innerHTML = "";
+  QUESTIONS.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "q-card";
+    const title = document.createElement("div");
+    title.className = "q-title";
+    title.textContent = `سوال ${idx + 1}: ${item.q}`;
+    card.appendChild(title);
+
+    item.options.forEach((optText, optIdx) => {
+      const label = document.createElement("label");
+      label.className = "opt";
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = `q_${idx}`;
+      radio.value = optIdx;
+      const span = document.createElement("span");
+      span.textContent = optText;
+      label.appendChild(radio);
+      label.appendChild(span);
+      card.appendChild(label);
+    });
+    el.questionsContainer.appendChild(card);
+  });
+}
+
+function startTest() {
+  const nameVal = el.studentName.value.trim();
+  if (!nameVal) {
+    alert("براہِ کرم اپنا نام درج کریں۔");
+    el.studentName.focus();
+    return;
+  }
+  state.name = nameVal;
+  state.classInfo = el.studentClass.value.trim() || "—";
+  state.timeLeft = TEST_CONFIG.durationSeconds;
+  state.warnings = 0;
+  state.isActive = true;
+  state.submitted = false;
+  updateHud();
+  renderQuestions();
+  el.startScreen.classList.add("hidden");
+  el.resultScreen.classList.add("hidden");
+  el.quizScreen.classList.remove("hidden");
+
+  clearInterval(state.timerId);
+  state.timerId = setInterval(() => {
+    if (!state.isActive) return;
+    state.timeLeft -= 1;
+    updateHud();
+    if (state.timeLeft <= 0) finishTest("وقت ختم ہو گیا (Auto-Submit)");
+  }, 1000);
+}
+
+function registerCheatWarning(reason) {
+  if (!state.isActive || state.submitted) return;
+  state.warnings += 1;
+  updateHud();
+  if (state.warnings >= TEST_CONFIG.maxWarnings) {
+    finishTest(`اینٹی چیٹنگ قوانین کی خلاف ورزی (${reason})`);
+  } else {
+    alert(`خبردار! ${reason}۔ وارننگ ${state.warnings} از ${TEST_CONFIG.maxWarnings}`);
+  }
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && state.isActive && !state.submitted) {
+    registerCheatWarning("آپ نے ٹیسٹ کے دوران ٹیب تبدیل کیا");
+  }
+});
+
+window.addEventListener("blur", () => {
+  if (state.isActive && !state.submitted) registerCheatWarning("اسکرین فوکس تبدیل ہوا");
+});
+
+["copy", "cut", "paste"].forEach(evtName => {
+  document.addEventListener(evtName, e => {
+    if (state.isActive && !state.submitted) e.preventDefault();
+  });
+});
+
+function calculateScore() {
+  let correct = 0;
+  QUESTIONS.forEach((item, idx) => {
+    const selected = document.querySelector(`input[name="q_${idx}"]:checked`);
+    if (selected && Number(selected.value) === item.answer) correct += 1;
+  });
+  const total = QUESTIONS.length;
+  const pct = total > 0 ? ((correct / total) * 100).toFixed(1) : "0.0";
+  return { correct, total, pct };
+}
+
+function buildWhatsAppCard(scoreObj, reason) {
+  const timeSpent = TEST_CONFIG.durationSeconds - Math.max(0, state.timeLeft);
+  return [
+    `🎓 *اسکور کارڈ — اردو کا شجرہ*`,
+    `📝 ٹیسٹ: ${TEST_CONFIG.testTitle}`,
+    `👤 طالب علم: ${state.name}`,
+    `🏫 کلاس/ادارہ: ${state.classInfo}`,
+    `✅ اسکور: *${scoreObj.correct} / ${scoreObj.total}* (${scoreObj.pct}%)`,
+    `⏱️ لگنے والا وقت: ${formatTime(timeSpent)}`,
+    `🛡️ وارننگز: ${state.warnings} / ${TEST_CONFIG.maxWarnings}`,
+    `📌 کیفیت: ${reason}`,
+    `🔗 ٹیسٹ لنک: ${TEST_CONFIG.portalUrl}`
+  ].join("\\n");
+}
+
+async function saveToCloud(payload) {
+  el.cloudStatus.textContent = "نتیجہ محفوظ کیا جا رہا ہے...";
+  try {
+    if (CLOUD_CONFIG.supabaseUrl && CLOUD_CONFIG.supabaseAnonKey) {
+      const res = await fetch(`${CLOUD_CONFIG.supabaseUrl}/rest/v1/${CLOUD_CONFIG.supabaseTable}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": CLOUD_CONFIG.supabaseAnonKey,
+          "Authorization": `Bearer ${CLOUD_CONFIG.supabaseAnonKey}`
+        },
+        body: JSON.stringify(payload)
+      });
+      el.cloudStatus.textContent = res.ok ? "نتیجہ Supabase میں محفوظ ہو گیا۔" : "Supabase میں محفوظ کرنے میں مسئلہ آیا۔";
+      return;
+    }
+    if (CLOUD_CONFIG.firebaseDbUrl) {
+      const res = await fetch(CLOUD_CONFIG.firebaseDbUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      el.cloudStatus.textContent = res.ok ? "نتیجہ Firebase میں محفوظ ہو گیا۔" : "Firebase میں محفوظ کرنے میں مسئلہ آیا۔";
+      return;
+    }
+    el.cloudStatus.textContent = "مقامی اسکور کارڈ تیار ہے (Firebase/Supabase کلید درج کر کے کلاؤڈ سیو فعال کریں)۔";
+  } catch (err) {
+    el.cloudStatus.textContent = "انٹرنیٹ/کلاؤڈ کنکشن کی وجہ سے ریکارڈ لوکل رہا۔";
+  }
+}
+
+function finishTest(reason) {
+  if (state.submitted) return;
+  state.submitted = true;
+  state.isActive = false;
+  clearInterval(state.timerId);
+  const scoreObj = calculateScore();
+  state.cardText = buildWhatsAppCard(scoreObj, reason);
+  el.finalScoreText.textContent = `${scoreObj.correct} / ${scoreObj.total}`;
+  el.percentageText.textContent = `فیصد: ${scoreObj.pct}%`;
+  el.submitReasonText.textContent = `تفصیل: ${reason} | وارننگز: ${state.warnings}`;
+  el.waCardPreview.textContent = state.cardText;
+  el.quizScreen.classList.add("hidden");
+  el.resultScreen.classList.remove("hidden");
+  saveToCloud({
+    student_name: state.name,
+    class_info: state.classInfo,
+    test_title: TEST_CONFIG.testTitle,
+    score: scoreObj.correct,
+    total: scoreObj.total,
+    percentage: Number(scoreObj.pct),
+    warnings: state.warnings,
+    reason,
+    created_at: new Date().toISOString()
+  });
+}
+
+el.startBtn.addEventListener("click", startTest);
+el.submitBtn.addEventListener("click", () => finishTest("مکمل ٹیسٹ جمع کروایا گیا"));
+
+el.waShareBtn.addEventListener("click", () => {
+  const url = `https://wa.me/?text=${encodeURIComponent(state.cardText)}`;
+  window.open(url, "_blank", "noopener,noreferrer");
+});
+
+el.copyCardBtn.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(state.cardText);
+    alert("واٹس ایپ اسکور کارڈ کاپی ہو گیا ہے۔");
+  } catch {
+    alert("کاپی کرنے میں دشواری پیش آئی۔");
+  }
+});
+
+el.restartBtn.addEventListener("click", () => {
+  el.resultScreen.classList.add("hidden");
+  el.startScreen.classList.remove("hidden");
+  state.timeLeft = TEST_CONFIG.durationSeconds;
+  state.warnings = 0;
+  updateHud();
+});
+
+updateHud();
+</script>
+</body>
+</html>
